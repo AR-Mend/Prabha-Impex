@@ -1,0 +1,8 @@
+{
+  "name": "prabha-impex-website",
+  "private": true,
+  "scripts": {
+    "build": "node build-pages.cjs",
+    "preview": "python -m http.server 5174 --bind 127.0.0.1"
+  }
+}

@@ -1,0 +1,24 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and temporary tooling
+node_modules/
+.imagegen-deps/
+__pycache__/
+*.py[cod]
+
+# Logs and caches
+*.log
+npm-debug.log*
+.cache/
+.tmp/
+coverage/
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
