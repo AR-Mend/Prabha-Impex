@@ -859,6 +859,13 @@ a[href*="wa.me/"]:is(:hover, :focus-visible) {
   }
 }
 
+/* Align the first column and the final Teamwork row on mobile. */
+@media (max-width: 760px) {
+  .values-grid article:nth-child(odd) { padding-left: 0; }
+  .values-grid article:nth-child(even) { padding-left: 14px; }
+  .values-grid article:last-child { grid-column: 1 / -1; padding-left: 0; }
+}
+
 /* Restore the previous button geometry and motion; keep the requested font. */
 .hero-actions .button-red,.site-header .nav-cta{
   min-height:50px;
@@ -878,4 +885,29 @@ a[href*="wa.me/"]:is(:hover, :focus-visible) {
   .site-header .nav-cta{min-height:44px;padding:0 6px 0 15px;font-size:11px}
   .hero-actions .button-red .hero-cta-arrow{flex-basis:26px;width:26px;height:26px}
   .site-header .nav-cta .nav-cta-arrow{flex-basis:32px;width:32px;height:32px;margin-left:9px}
+}
+
+/* Center the contact label across the button, with the arrow at the right. */
+.site-header .nav-cta {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 190px;
+  padding: 0 45px;
+}
+.site-header .nav-cta .nav-cta-label {
+  position: static;
+  margin: 0;
+  transform: none;
+  text-align: center;
+}
+.site-header .nav-cta .nav-cta-arrow {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  margin: 0;
+  transform: translateY(-50%);
+}
+@media (max-width: 960px) {
+  .site-header .nav-cta { width: 100%; min-width: 0; }
 }
