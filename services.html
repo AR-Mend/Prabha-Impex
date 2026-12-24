@@ -12,8 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="stylesheet" href="experience.css?v=4">
+  <link rel="stylesheet" href="experience.css?v=6">
   <link rel="stylesheet" href="catalogue.css">
+  <link rel="stylesheet" href="typography.css?v=1">
+  <link rel="stylesheet" href="support-cards.css?v=1">
 </head>
 <body id="top" class="inner-page">
   <header class="site-header">
@@ -37,36 +39,85 @@
         <div class="support-flow reveal"><div class="flow-progress"><i></i></div><article><span>01 / INSTALL</span><h3>Set up with care</h3><p>Installation and commissioning shaped around the project and equipment.</p></article><article><span>02 / MAINTAIN</span><h3>Keep equipment dependable</h3><p>Biomedical engineering support focused on equipment reliability.</p></article><article><span>03 / ASSIST</span><h3>Help teams use it well</h3><p>Technical troubleshooting and application support for healthcare providers.</p></article></div>
         <div class="service-offerings" id="service-support">
           <div class="offerings-heading"><p class="eyebrow light"><i></i> PRABHA IMPEX SERVICES</p><h3>Equipment support throughout its use.</h3><p>Explore service options with our team. Availability depends on the equipment, location and agreed scope.</p></div>
-          <div class="training-rows service-offering-rows">
-            <article class="training-row service-offering-row" id="technical-support">
-              <img src="assets/service-photos/service-technical-support.png" alt="Healthcare professional checking a clinical analyzer" loading="lazy">
-              <div><span>01</span><h3>Technical support</h3><p>Get guidance on equipment setup, routine operation, application workflows and error messages. Our team can help assess the issue and advise on the next troubleshooting steps.</p></div>
-            </article>
-            <article class="training-row service-offering-row">
-              <img src="assets/service-photos/service-spare-parts.png" alt="Biomedical engineer inspecting replacement components at a workbench" loading="lazy">
-              <div><span>02</span><h3>Spare parts assistance</h3><p>Share your equipment model and the part details you need. We can help identify compatible replacement parts and check sourcing and availability for your location.</p></div>
-            </article>
-            <article class="training-row service-offering-row">
-              <img src="assets/service-photos/service-field-service.png" alt="Field engineer servicing a diagnostic analyzer" loading="lazy">
-              <div><span>03</span><h3>Field service</h3><p>Request on-site help with installation, commissioning, preventive maintenance, calibration or repair. Service scope and scheduling are arranged according to the equipment and site.</p></div>
-            </article>
-            <article class="training-row service-offering-row">
-              <img src="assets/service-photos/service-equipment-upgrades.png" alt="Healthcare engineering team checking diagnostic equipment" loading="lazy">
-              <div><span>04</span><h3>Equipment upgrades</h3><p>Review supported hardware or software upgrade options for your model. Our team can discuss compatibility, installation needs and whether an upgrade fits your workflow.</p></div>
-            </article>
-            <article class="training-row service-offering-row">
-              <img src="assets/service-photos/service-warranty-extension.png" alt="Engineer and clinician reviewing medical equipment maintenance" loading="lazy">
-              <div><span>05</span><h3>Warranty extension</h3><p>Check whether extended coverage is available for your equipment, including eligible service and parts terms, coverage duration and any applicable conditions.</p></div>
-            </article>
-            <article class="training-row service-offering-row">
-              <img src="assets/service-photos/service-contracts.png" alt="Service engineer discussing equipment care with hospital staff" loading="lazy">
-              <div><span>06</span><h3>Service contracts</h3><p>Discuss a planned maintenance schedule and service coverage based on your equipment, usage and facility requirements. Contract inclusions and visit frequency are agreed in advance.</p></div>
-            </article>
-            <article class="training-row service-offering-row">
-              <img src="assets/service-photos/service-on-demand.png" alt="Technician responding to a diagnostic analyzer service issue" loading="lazy">
-              <div><span>07</span><h3>On-demand service</h3><p>Tell us about a current equipment issue, including the model, location and symptoms. We can review the request and advise on available remote or on-site support.</p></div>
-            </article>
-          </div>
+          <div class="support-card-grid">
+  <article class="support-card" id="technical-support">
+    <button type="button" class="support-card-button" data-support-card="technical-support" aria-haspopup="dialog">
+      <img class="support-card-image" src="assets/service-photos/service-technical-support.png" alt="" loading="lazy">
+      <span class="support-card-copy">
+        <span class="support-card-number">01</span>
+        <span class="support-card-title">Technical support</span>
+        <span class="support-card-description">Equipment operation, application guidance and troubleshooting.</span>
+        <span class="support-card-action">View details ↗</span>
+      </span>
+    </button>
+  </article>
+  <article class="support-card" id="spare-parts">
+    <button type="button" class="support-card-button" data-support-card="spare-parts" aria-haspopup="dialog">
+      <img class="support-card-image" src="assets/service-photos/service-spare-parts.png" alt="" loading="lazy">
+      <span class="support-card-copy">
+        <span class="support-card-number">02</span>
+        <span class="support-card-title">Spare parts assistance</span>
+        <span class="support-card-description">Identify compatible components and explore sourcing options.</span>
+        <span class="support-card-action">View details ↗</span>
+      </span>
+    </button>
+  </article>
+  <article class="support-card" id="field-service">
+    <button type="button" class="support-card-button" data-support-card="field-service" aria-haspopup="dialog">
+      <img class="support-card-image" src="assets/service-photos/service-field-service.png" alt="" loading="lazy">
+      <span class="support-card-copy">
+        <span class="support-card-number">03</span>
+        <span class="support-card-title">Field service</span>
+        <span class="support-card-description">On-site assistance for installation, maintenance and repair.</span>
+        <span class="support-card-action">View details ↗</span>
+      </span>
+    </button>
+  </article>
+  <article class="support-card" id="equipment-upgrades">
+    <button type="button" class="support-card-button" data-support-card="equipment-upgrades" aria-haspopup="dialog">
+      <img class="support-card-image" src="assets/service-photos/service-equipment-upgrades.png" alt="" loading="lazy">
+      <span class="support-card-copy">
+        <span class="support-card-number">04</span>
+        <span class="support-card-title">Equipment upgrades</span>
+        <span class="support-card-description">Explore supported hardware and software upgrade options.</span>
+        <span class="support-card-action">View details ↗</span>
+      </span>
+    </button>
+  </article>
+  <article class="support-card" id="warranty-extension">
+    <button type="button" class="support-card-button" data-support-card="warranty-extension" aria-haspopup="dialog">
+      <img class="support-card-image" src="assets/service-photos/service-warranty-extension.png" alt="" loading="lazy">
+      <span class="support-card-copy">
+        <span class="support-card-number">05</span>
+        <span class="support-card-title">Warranty extension</span>
+        <span class="support-card-description">Review eligibility and additional coverage options.</span>
+        <span class="support-card-action">View details ↗</span>
+      </span>
+    </button>
+  </article>
+  <article class="support-card" id="service-contracts">
+    <button type="button" class="support-card-button" data-support-card="service-contracts" aria-haspopup="dialog">
+      <img class="support-card-image" src="assets/service-photos/service-contracts.png" alt="" loading="lazy">
+      <span class="support-card-copy">
+        <span class="support-card-number">06</span>
+        <span class="support-card-title">Service contracts</span>
+        <span class="support-card-description">Plan maintenance visits and service coverage.</span>
+        <span class="support-card-action">View details ↗</span>
+      </span>
+    </button>
+  </article>
+  <article class="support-card" id="on-demand-service">
+    <button type="button" class="support-card-button" data-support-card="on-demand-service" aria-haspopup="dialog">
+      <img class="support-card-image" src="assets/service-photos/service-on-demand.png" alt="" loading="lazy">
+      <span class="support-card-copy">
+        <span class="support-card-number">07</span>
+        <span class="support-card-title">On-demand service</span>
+        <span class="support-card-description">Request assistance for a specific equipment issue.</span>
+        <span class="support-card-action">View details ↗</span>
+      </span>
+    </button>
+  </article>
+</div>
           <div class="service-contact">
             <h4>India Service Contact</h4>
             <a href="https://wa.me/918668123988" target="_blank" rel="noopener noreferrer">WhatsApp · +91 86681 23988 ↗</a>
@@ -80,6 +131,9 @@
   <footer class="footer"><div class="footer-main"><div class="footer-brand"><img class="footer-icon" src="assets/prabha-emblem.png" alt=""><img class="footer-wordmark" src="assets/prabha-wordmark.png" alt="Prabha Impex"></div><div class="footer-column"><span>EXPLORE</span><a href="solutions.html">Solutions</a>
       <a href="products.html">Products</a></div><div class="footer-column"><span>SOLUTIONS</span><a href="solutions.html#tab-hospital">Hospital projects</a><a href="solutions.html#tab-lab">Laboratory projects</a><a href="solutions.html#tab-diagnostic">Diagnostic integration</a><a href="solutions.html#tab-biomed">Biomedical engineering</a></div><div class="footer-column footer-contact"><span>ADDRESS</span><a class="location-link" href="https://maps.app.goo.gl/o4hnoUi7h9LGcJcv8" target="_blank" rel="noopener noreferrer">31/48 Vembuli Amman Koil Street, Palavanthangal, Nanganallur, Chennai, Tamil Nadu 600061 ↗</a><span class="footer-contact-label">CONTACT</span><div class="footer-person"><strong>Medical Equipment &amp; SaaS · Mr. Praveen Kumar</strong><a href="tel:+918668123988">+91 86681 23988</a><a href="mailto:praveen@prabhaimpex.co">praveen@prabhaimpex.co</a></div><div class="footer-person"><strong>Govt. Projects · Mr. Mohana Krishnan</strong><a href="tel:+919940471209">+91 99404 71209</a><a href="mailto:mohan@prabhaimpex.co">mohan@prabhaimpex.co</a></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> PRABHA IMPEX</span><a href="terms-of-use.html">Terms of Use</a><a href="privacy-policy.html">Privacy Policy</a><span>Developed by AR Mend</span><span>CHENNAI · INDIA</span><a href="#top">BACK TO TOP ↑</a></div></footer>
   <script src="catalogue.js"></script>
-  <script src="app.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="app.js?v=gsap-nav-2"></script>
+  <script src="support-details.js"></script>
+  <script src="support-cards.js"></script>
 </body>
 </html>

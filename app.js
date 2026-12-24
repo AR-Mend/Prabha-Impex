@@ -25,37 +25,82 @@ const mobileNavigation = window.matchMedia("(max-width: 960px)");
 const navGroupAnimations = new WeakMap();
 function setNavGroupOpen(group, open) {
   const dropdown = group.querySelector(".nav-dropdown");
+  const chevron = group.querySelector(".nav-chevron");
+  const links = [...dropdown.querySelectorAll("a")];
   const previous = navGroupAnimations.get(group);
-  const startHeight = group.open ? dropdown.getBoundingClientRect().height : 0;
-  const startOpacity = group.open ? Number(getComputedStyle(dropdown).opacity) : 0;
-  previous?.animation.cancel();
+  if ((previous?.open ?? group.open) === open) return;
+  previous?.timeline.kill();
   navGroupAnimations.delete(group);
-  if (!mobileNavigation.matches || reduceMotion || (!group.open && !open)) {
+  const gsap = window.gsap;
+  const clear = () => {
+    gsap?.set(dropdown, { clearProps: "all" });
+    if (links.length) gsap?.set(links, { clearProps: "all" });
+  };
+  if (!gsap || reduceMotion) {
     group.open = open;
-    dropdown.style.removeProperty("overflow");
+    clear();
     return;
   }
+
+  if (chevron) {
+    const rotation = Number(gsap.getProperty(chevron, "rotation"));
+    gsap.fromTo(chevron, { rotation }, {
+      rotation: open ? 225 : 45, duration: 0.3, ease: "power2.inOut",
+      overwrite: true, immediateRender: true
+    });
+  }
+  const mobile = mobileNavigation.matches;
+  const wasOpen = group.open;
   group.open = true;
-  dropdown.style.overflow = "hidden";
-  const animation = dropdown.animate([
-    { height: startHeight + "px", opacity: startOpacity },
-    { height: (open ? dropdown.scrollHeight : 0) + "px", opacity: open ? 1 : 0 }
-  ], { duration: 280, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "both" });
-  navGroupAnimations.set(group, { animation, open });
-  animation.finished.then(() => {
-    if (navGroupAnimations.get(group)?.animation !== animation) return;
-    group.open = open;
-    animation.cancel();
-    dropdown.style.removeProperty("overflow");
-    navGroupAnimations.delete(group);
-  }).catch(() => {});
+  if (open && !wasOpen) {
+    gsap.set(dropdown, mobile
+      ? { height: 0, autoAlpha: 0, overflow: "hidden" }
+      : { autoAlpha: 0, y: -8, scale: 0.98, transformOrigin: "top left" });
+    if (links.length) gsap.set(links, { opacity: 0, y: -5 });
+  }
+  const timeline = gsap.timeline({
+    onComplete: () => {
+      group.open = open;
+      clear();
+      navGroupAnimations.delete(group);
+    }
+  });
+  navGroupAnimations.set(group, { timeline, open });
+  if (open) {
+    timeline.to(dropdown, mobile
+      ? { height: "auto", autoAlpha: 1, duration: 0.3, ease: "power2.out" }
+      : { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: "power2.out" });
+    if (links.length) timeline.to(links, { opacity: 1, y: 0, duration: 0.2, stagger: 0.035, ease: "power2.out" }, 0.08);
+  } else {
+    timeline.to(dropdown, mobile
+      ? { height: 0, autoAlpha: 0, overflow: "hidden", duration: 0.2, ease: "power2.inOut" }
+      : { autoAlpha: 0, y: -6, scale: 0.98, duration: 0.18, ease: "power2.in" });
+  }
 }
 navGroups.forEach((group) => {
   group.querySelector("summary").addEventListener("click", (event) => {
-    if (!mobileNavigation.matches || reduceMotion) return;
     event.preventDefault();
-    setNavGroupOpen(group, !(navGroupAnimations.get(group)?.open ?? group.open));
+    const open = !(navGroupAnimations.get(group)?.open ?? group.open);
+    if (open) navGroups.forEach(other => {
+      if (other !== group && other.open) setNavGroupOpen(other, false);
+    });
+    setNavGroupOpen(group, open);
   });
+  group.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !group.contains(event.relatedTarget) && group.open) {
+      setNavGroupOpen(group, false);
+    }
+  });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const group = navGroups.find(item => item.open && item.contains(document.activeElement))
+    || navGroups.find(item => item.open);
+  if (group) {
+    setNavGroupOpen(group, false);
+    group.querySelector("summary").focus();
+  }
 });
 
 document.querySelectorAll(".main-nav > a:not(.nav-cta), .main-nav > .nav-group > summary").forEach((item) => {
@@ -63,6 +108,12 @@ document.querySelectorAll(".main-nav > a:not(.nav-cta), .main-nav > .nav-group >
   label.className = "nav-fill-label";
   label.textContent = item.textContent.trim();
   item.replaceChildren(label);
+  if (item.matches(".nav-group > summary")) {
+    const chevron = document.createElement("span");
+    chevron.className = "nav-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    item.append(chevron);
+  }
 });
 
 document.addEventListener("click", (event) => {

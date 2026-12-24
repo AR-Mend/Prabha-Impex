@@ -4,5 +4,8 @@
   "scripts": {
     "build": "node build-pages.cjs",
     "preview": "python -m http.server 5174 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
   }
 }

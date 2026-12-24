@@ -1,0 +1,71 @@
+/* Shared typography for every page. */
+:root {
+  --font-editorial: Georgia, "Times New Roman", serif;
+  --font-interface: "DM Sans", Arial, sans-serif;
+  --type-display: clamp(42px, 5.2vw, 82px);
+  --type-reading: clamp(16px, 1.25vw, 20px);
+  --type-interface: 16px;
+}
+
+body {
+  font-family: var(--font-interface);
+  font-size: var(--type-interface);
+}
+
+/* Large editorial headings, with italic emphasis. */
+main :is(h1, h2):not(.visually-hidden) {
+  font-family: var(--font-editorial);
+  font-size: var(--type-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -.052em;
+}
+
+main :is(h1, h2) em:not(.visually-hidden) {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.045em;
+}
+
+/* Reading text in statements and editorial introductions. */
+.purpose-statement > p, .mission > div > p,
+.hero-summary, .intro-copy p, .dialog-copy > p:not(.dialog-category) {
+  font-family: var(--font-editorial);
+  font-size: var(--type-reading);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+/* Compact interface text and numbered lists use the sans-serif face. */
+.main-nav, .button, .nav-cta, .eyebrow,
+.purpose-statement > span, .mission > div > span,
+.mission li, .service-card p, .support-flow article p,
+.showcase-copy p, .showcase-copy li, .catalogue-controls,
+.catalogue-card, .dialog-specs li, .footer-column {
+  font-family: var(--font-interface);
+}
+
+.mission li { font-size: var(--type-interface); line-height: 1.55; }
+.solution-detail > p + p, .service-offering-row p + p { margin-top: 1em; }
+.service-card p, .support-flow article p, .showcase-copy p,
+.showcase-copy li, .values-grid p, .service-features li,
+.footer-column > a, .footer-column > p {
+  font-size: var(--type-interface);
+  line-height: 1.55;
+}
+.purpose-statement > span, .mission > div > span {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --type-display: clamp(38px, 10vw, 58px);
+    --type-reading: 17px;
+    --type-interface: 15px;
+  }
+  .purpose-statement > span, .mission > div > span { font-size: 14px; }
+}

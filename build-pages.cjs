@@ -46,6 +46,7 @@ const overview = `<section class="home-overview section-pad">
 for (const [file, title, ids] of pages) {
   const home = file === "index.html";
   let content = home ? [hero, section("about"), section("purpose")].join("\n") : ids.map(section).join("\n");
+  if (file === "training.html") content += "\n" + section("training-delivery-approach");
   if (!content) throw new Error("Missing content for " + file);
   const localIds = new Set([...content.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
   const rewrite = (html, navigation = false) => html.replace(/href="#([^"]+)"/g, (original, id) => {

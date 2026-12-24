@@ -817,6 +817,48 @@
   .hero-actions .button-red .hero-cta-arrow,.site-header .nav-cta .nav-cta-arrow{flex-basis:30px;width:30px;height:30px}
 }
 
+/* The navigation chevron rotates through 180 degrees with the dropdown. */
+.nav-group > summary:has(.nav-chevron)::after { display: none; }
+.nav-chevron {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+.nav-group[open] > summary .nav-chevron { transform: rotate(225deg); }
+
+/* WhatsApp links fill their text green from left to right. */
+a[href*="wa.me/"] {
+  --whatsapp-base: #52646c;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none !important;
+  background-image: linear-gradient(#16834a, #16834a), linear-gradient(var(--whatsapp-base), var(--whatsapp-base));
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-size: 0% 100%, 100% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  transition: background-size .4s cubic-bezier(.22, 1, .36, 1);
+}
+a[href*="wa.me/"]:is(:hover, :focus-visible) {
+  background-size: 100% 100%, 100% 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  a[href*="wa.me/"] { transition: none; }
+}
+@media (forced-colors: active) {
+  a[href*="wa.me/"] {
+    color: LinkText !important;
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+}
+
 /* Restore the previous button geometry and motion; keep the requested font. */
 .hero-actions .button-red,.site-header .nav-cta{
   min-height:50px;
