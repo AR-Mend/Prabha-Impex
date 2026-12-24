@@ -3,9 +3,15 @@
   "private": true,
   "scripts": {
     "build": "node build-pages.cjs",
+    "test:typography": "node scripts/verify-typography.cjs",
     "preview": "python -m http.server 5174 --bind 127.0.0.1"
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
     "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.35"
   }
 }

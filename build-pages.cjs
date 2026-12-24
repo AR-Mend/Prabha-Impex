@@ -69,7 +69,8 @@ for (const [file, target] of [
   fs.writeFileSync(file, `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="refresh" content="0; url=${target}">
-<title>Prabha Impex</title></head>
+<title>Prabha Impex</title>
+<link rel="stylesheet" href="typography.css?v=10"></head>
 <body><p><a href="${target}">Continue to Prabha Impex</a></p></body></html>
 `);
 }

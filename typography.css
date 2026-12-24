@@ -1,71 +1,279 @@
-/* Shared typography for every page. */
+/* Locally hosted DM Sans, SIL Open Font License. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("assets/fonts/dm-sans-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("assets/fonts/dm-sans-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("assets/fonts/dm-sans-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("assets/fonts/dm-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("assets/fonts/dm-sans-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* Shared type roles. Component styles own spacing, colour and layout. */
 :root {
   --font-editorial: Georgia, "Times New Roman", serif;
   --font-interface: "DM Sans", Arial, sans-serif;
   --type-display: clamp(42px, 5.2vw, 82px);
+  --type-heading: clamp(22px, 2.2vw, 34px);
   --type-reading: clamp(16px, 1.25vw, 20px);
   --type-interface: 16px;
+  --type-label: 12px;
+  --type-footer: 15px;
+  --leading-display: 1.05;
+  --leading-reading: 1.5;
+  --leading-interface: 1.55;
+  --tracking-display: -.052em;
+  --tracking-label: .12em;
+  --sans: var(--font-interface);
+  --display: var(--font-editorial);
 }
 
 body {
   font-family: var(--font-interface);
   font-size: var(--type-interface);
-}
-
-/* Large editorial headings, with italic emphasis. */
-main :is(h1, h2):not(.visually-hidden) {
-  font-family: var(--font-editorial);
-  font-size: var(--type-display);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -.052em;
-}
-
-main :is(h1, h2) em:not(.visually-hidden) {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -.045em;
-}
-
-/* Reading text in statements and editorial introductions. */
-.purpose-statement > p, .mission > div > p,
-.hero-summary, .intro-copy p, .dialog-copy > p:not(.dialog-category) {
-  font-family: var(--font-editorial);
-  font-size: var(--type-reading);
-  font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--leading-interface);
   letter-spacing: normal;
 }
 
-/* Compact interface text and numbered lists use the sans-serif face. */
-.main-nav, .button, .nav-cta, .eyebrow,
-.purpose-statement > span, .mission > div > span,
-.mission li, .service-card p, .support-flow article p,
-.showcase-copy p, .showcase-copy li, .catalogue-controls,
-.catalogue-card, .dialog-specs li, .footer-column {
-  font-family: var(--font-interface);
+/* Editorial headings and their italic accents. */
+:where(h1, h2) {
+  font-family: var(--font-editorial);
+  font-size: var(--type-display);
+  font-weight: 400;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+:where(h1, h2) em {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+:where(h3, h4, h5, h6) {
+  font-family: var(--font-editorial);
+  font-size: var(--type-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -.035em;
 }
 
-.mission li { font-size: var(--type-interface); line-height: 1.55; }
-.solution-detail > p + p, .service-offering-row p + p { margin-top: 1em; }
-.service-card p, .support-flow article p, .showcase-copy p,
-.showcase-copy li, .values-grid p, .service-features li,
-.footer-column > a, .footer-column > p {
-  font-size: var(--type-interface);
-  line-height: 1.55;
+/* Reading text uses the editorial face. */
+:where(p) {
+  font-family: var(--font-editorial);
+  font-size: var(--type-reading);
+  font-weight: 400;
+  line-height: var(--leading-reading);
+  letter-spacing: normal;
 }
-.purpose-statement > span, .mission > div > span {
-  font-size: 16px;
+
+/* Navigation, labels, lists and controls use the interface face. */
+:where(button, input, select, textarea) {
+  font: inherit;
+  letter-spacing: inherit;
+}
+:where(.main-nav, .button, .nav-cta, .eyebrow, .section-index,
+  .section-head, .hero-proof, .hero-bottom, .art-caption, .art-pin,
+  .service-meta, .visual-tag, .values-title, .values-grid span,
+  .purpose-statement > span, .mission > div > span, .mission li,
+  .ribbon-cell span, .footer, .footer p, .footer-column,
+  .catalogue-controls, .catalogue-status, .catalogue-pause, .catalogue-more,
+  .catalogue-card span, .catalogue-card small, .dialog-category, .dialog-specs,
+  .support-card-number, .support-card-action, .support-dialog-category,
+  .support-dialog-areas, .support-dialog-contact, .training-delivery-stages,
+  .training-delivery-note, .code) {
+  font-family: var(--font-interface);
+}
+:where(.eyebrow, .section-index, .service-meta, .visual-tag, .art-caption,
+  .art-pin, .values-grid span, .footer-column > span, .support-card-number,
+  .support-dialog-category, .dialog-category, .code) {
+  font-family: var(--font-interface);
+  font-size: var(--type-label);
   font-weight: 700;
-  letter-spacing: .12em;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+}
+:where(.main-nav, .button, .nav-cta, .text-link, .catalogue-pause,
+  .catalogue-more, .support-card-action, .support-dialog-contact) {
+  font-family: var(--font-interface);
+  font-size: var(--type-interface);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+:where(.purpose-statement > span, .mission > div > span) {
+  font-family: var(--font-interface);
+  font-size: var(--type-interface);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+}
+:where(.mission li, .support-flow article p, .showcase-copy li,
+  .dialog-specs li, .support-dialog-areas li, .training-delivery-stages p) {
+  font-family: var(--font-interface);
+  font-size: var(--type-interface);
+  line-height: var(--leading-interface);
+}
+
+/* Compact headings and descriptions in cards and dialogs. */
+:where(.support-card-title, .catalogue-card strong) {
+  font-family: var(--font-editorial);
+  font-size: var(--type-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+:where(.support-card-description, .support-dialog-summary,
+  .support-dialog-objective, .support-dialog-note, .dialog-summary) {
+  font-family: var(--font-editorial);
+  font-size: var(--type-reading);
+  font-weight: 400;
+  line-height: var(--leading-reading);
+}
+:where(.support-dialog h2, .dialog-copy h3) {
+  font-family: var(--font-editorial);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-display);
+}
+:where(.support-dialog h3, .support-dialog-areas strong,
+  .training-delivery-stages h3) {
+  font-family: var(--font-interface);
+  font-size: var(--type-interface);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+:where(.support-dialog-areas span, .dialog-specs, .footer,
+  .footer p, .footer-column > a, .footer-column > p) {
+  font-family: var(--font-interface);
+  font-size: var(--type-interface);
+  line-height: var(--leading-interface);
+}
+:where(.values-grid b, .ribbon-cell strong) {
+  font-family: var(--font-editorial);
+  font-size: var(--type-heading);
+  font-weight: 400;
+  line-height: 1;
+}
+:where(.footer-bottom, .footer-brand p, .catalogue-status, .support-dialog-note) {
+  font-size: var(--type-label);
+}
+
+:where(.footer, .footer p, .footer-column > a, .footer-column > p) {
+  font-family: var(--font-interface);
+  font-size: var(--type-footer);
+  line-height: 1.4;
+}
+:where(.footer-column > span, .footer-bottom, .footer-brand p) {
+  font-size: 12px;
+}
+
+/* Restore compact hero metadata and action labels. */
+.hero-bottom {
+  font-family: var(--font-interface);
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: .15em;
+}
+.button, .site-header .nav-cta {
+  font-family: var(--font-interface);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+.hero-actions .button-red, .site-header .nav-cta { line-height: 1; }
+.site-header .nav-cta .nav-cta-label {
+  font-family: var(--font-interface);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+.service-contact h4 {
+  font-size: clamp(18px, 1.45vw, 24px);
+}
+.catalogue-card strong {
+  font-size: clamp(18px, 1.8vw, 28px);
+}
+.dialog-copy h3 {
+  font-size: clamp(27px, 3.5vw, 38px);
 }
 
 @media (max-width: 760px) {
   :root {
     --type-display: clamp(38px, 10vw, 58px);
+    --type-heading: clamp(22px, 5.5vw, 30px);
     --type-reading: 17px;
     --type-interface: 15px;
   }
-  .purpose-statement > span, .mission > div > span { font-size: 14px; }
+  .hero-bottom { font-size: 7px; }
+  .hero-actions .button-red, .site-header .nav-cta { font-size: 11px; }
+  .site-header .nav-cta .nav-cta-label { font-size: 11px; }
+  .button { font-size: 12px; }
+  .hero-actions .button-red { font-size: 11px; }
 }
