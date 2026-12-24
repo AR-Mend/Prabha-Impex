@@ -754,3 +754,71 @@
 .nav-cta-arrow svg,.hero-cta-arrow svg{width:16px;height:16px}
 
 .footer-brand img.footer-icon{width:64px;height:64px;max-width:100%;object-fit:contain}
+
+/* Shared dimensions and hover motion for the hero and navbar red CTAs. */
+.hero-actions .button-red,.site-header .nav-cta{
+  min-height:47px;
+  padding:0 20px;
+  gap:22px;
+  border:0;
+  border-radius:28px;
+  background:#c72127!important;
+  color:#fff!important;
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:600;
+  line-height:1;
+  transition:transform .25s var(--ease),background-color .25s ease!important;
+}
+.hero-actions .button-red .hero-cta-label,.site-header .nav-cta .nav-cta-label{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font:inherit;
+  white-space:nowrap;
+}
+.hero-actions .button-red .hero-cta-arrow,.site-header .nav-cta .nav-cta-arrow{
+  position:static;
+  display:inline-flex;
+  flex:0 0 34px;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  margin:0;
+  transform:none;
+  border-radius:50%;
+  background:#fff!important;
+  color:#c72127!important;
+  -webkit-text-fill-color:#c72127!important;
+}
+.hero-actions .button-red .hero-cta-arrow svg,.site-header .nav-cta .nav-cta-arrow svg{width:16px;height:16px}
+.hero-actions .button-red .hero-cta-arrow svg path,.site-header .nav-cta .nav-cta-arrow svg path{stroke:#c72127!important}
+.hero-actions .button-red:hover,.site-header .nav-cta:hover{
+  transform:translateY(-2px)!important;
+  background:#e1373b!important;
+}
+@media(max-width:760px){
+  .hero-actions .button-red,.site-header .nav-cta{min-height:43px;padding:0 14px;font-size:11px}
+  .hero-actions .button-red .hero-cta-arrow,.site-header .nav-cta .nav-cta-arrow{flex-basis:30px;width:30px;height:30px}
+}
+
+/* Restore the previous button geometry and motion; keep the requested font. */
+.hero-actions .button-red,.site-header .nav-cta{
+  min-height:50px;
+  border-radius:999px;
+  background:var(--red)!important;
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:600;
+  transition:none!important;
+}
+.hero-actions .button-red{min-height:42px;padding:0 6px 0 16px;gap:8px}
+.site-header .nav-cta{min-width:0;padding:0 7px 0 18px;gap:0;justify-content:flex-start}
+.site-header .nav-cta .nav-cta-arrow{flex-basis:36px;width:36px;height:36px;margin-left:10px}
+.hero-actions .button-red:hover,.site-header .nav-cta:hover{transform:none!important;background:var(--red)!important}
+@media(max-width:760px){
+  .hero-actions .button-red{min-height:40px;padding:0 5px 0 12px;gap:7px;font-size:11px}
+  .site-header .nav-cta{min-height:44px;padding:0 6px 0 15px;font-size:11px}
+  .hero-actions .button-red .hero-cta-arrow{flex-basis:26px;width:26px;height:26px}
+  .site-header .nav-cta .nav-cta-arrow{flex-basis:32px;width:32px;height:32px;margin-left:9px}
+}

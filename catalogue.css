@@ -91,3 +91,12 @@
  .catalogue-controls{align-items:stretch}
  .catalogue-controls label{width:100%}
 }
+
+.product-dialog{max-width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:28px}
+.dialog-image{height:260px}
+.dialog-summary{margin:10px 0 18px;color:#52676f;font-size:15px;line-height:1.6}
+.dialog-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px;margin:0 0 22px;padding:0;list-style:none}
+.dialog-specs li{position:relative;padding-left:16px;color:#344f5a;font-size:13px;line-height:1.5}
+.dialog-specs li::before{content:";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+@media(max-width:620px){.product-dialog{padding:20px}.dialog-image{height:190px}.dialog-copy h3{font-size:28px}.dialog-specs{grid-template-columns:1fr;gap:8px}}
+

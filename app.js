@@ -349,6 +349,14 @@ function showProduct(product, trigger) {
   productDialog.querySelector(".dialog-image").alt = product.name;
   productDialog.querySelector(".dialog-category").textContent = product.category;
   productDialog.querySelector("#product-title").textContent = product.name;
+  const details = productDetails[product.name] || {};
+  productDialog.querySelector(".dialog-summary").textContent = details.subtitle || "Product specifications and configurations are available from our team.";
+  const specs = productDialog.querySelector(".dialog-specs");
+  specs.replaceChildren(...(details.specs || ["Contact Prabha Impex for specifications, configurations, and availability."]).map((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    return li;
+  }));
   productDialog.querySelector(".dialog-enquire").href = "mailto:praveen@prabhaimpex.co?subject=" + encodeURIComponent("Enquiry: " + product.name);
   productDialog.showModal();
   const to = productDialog.getBoundingClientRect();
