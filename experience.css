@@ -750,5 +750,7 @@
 
 /* Fallback dimensions prevent stale CSS from expanding legacy logo and SVG markup. */
 .site-header .brand>img:not(.brand-icon):not(.brand-wordmark){width:auto;height:48px;max-height:48px;object-fit:contain}
-.footer-brand>img:not(.footer-wordmark){width:220px;height:auto;max-height:100px;object-fit:contain}
+.footer-brand>img:not(.footer-wordmark):not(.footer-icon){width:220px;height:auto;max-height:100px;object-fit:contain}
 .nav-cta-arrow svg,.hero-cta-arrow svg{width:16px;height:16px}
+
+.footer-brand img.footer-icon{width:64px;height:64px;max-width:100%;object-fit:contain}
