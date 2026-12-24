@@ -591,6 +591,9 @@
 .footer .footer-column > p,
 .footer .footer-bottom,
 .footer .footer-bottom a { color: #e0e0e0; }
+
+.privacy-policy h3{margin:28px 0 8px;font-size:22px;line-height:1.3;color:var(--ink)}
+.privacy-policy a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .footer .footer-column > span { color: var(--brand-yellow); }
 .footer .footer-column a:hover,
 .footer .footer-column a:focus-visible { color: var(--brand-yellow); }
