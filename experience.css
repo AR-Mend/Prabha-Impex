@@ -747,3 +747,8 @@
 .hero-actions .button-red{font-size:16px;font-weight:700}
 @media(max-width:760px){.hero-actions .button-red{font-size:13px}}
 
+
+/* Fallback dimensions prevent stale CSS from expanding legacy logo and SVG markup. */
+.site-header .brand>img:not(.brand-icon):not(.brand-wordmark){width:auto;height:48px;max-height:48px;object-fit:contain}
+.footer-brand>img:not(.footer-wordmark){width:220px;height:auto;max-height:100px;object-fit:contain}
+.nav-cta-arrow svg,.hero-cta-arrow svg{width:16px;height:16px}
