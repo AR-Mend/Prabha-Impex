@@ -177,21 +177,21 @@ const services = [
     description: "Radiology and diagnostic equipment solutions for healthcare facilities.",
     features: ["Radiology equipment", "Diagnostic imaging", "Equipment planning"],
     label: "RADIOLOGY",
-    figure: '<img src="assets/service-photos/radiology.jpg" alt="">'
+    figure: '<img src="assets/service-photos/solution-radiology.png" alt="">'
   },
   {
     title: "Diagnostic integration",
     description: "Multi-brand diagnostic solutions and laboratory equipment integration.",
     features: ["Multi-brand solutions", "Laboratory integration", "Equipment coordination"],
     label: "DIAGNOSTIC INTEGRATION",
-    figure: '<img src="assets/service-photos/diagnostics.jpg" alt="">'
+    figure: '<img src="assets/service-photos/solution-diagnostic-integration.png" alt="">'
   },
   {
     title: "Biomedical engineering",
     description: "Equipment maintenance, technical assistance, application support and reliability services.",
     features: ["Equipment maintenance", "Technical assistance", "Application support"],
     label: "BIOMEDICAL SUPPORT",
-    figure: '<img src="assets/service-photos/biomedical.jpg" alt="">'
+    figure: '<img src="assets/service-photos/solution-biomedical-engineering.png" alt="">'
   }
 ];
 
