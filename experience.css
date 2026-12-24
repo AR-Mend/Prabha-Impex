@@ -755,6 +755,18 @@
 
 .footer-brand img.footer-icon{width:64px;height:64px;max-width:100%;object-fit:contain}
 
+/* Service offerings use the Training page's alternating photo and copy rows. */
+.service-offering-rows{gap:clamp(42px,6vw,88px);margin:34px 0}
+.service-offering-row:nth-child(odd) img{grid-column:2;grid-row:1}
+.service-offering-row:nth-child(odd)>div{grid-column:1;grid-row:1}
+.service-offering-row:nth-child(even) img{grid-column:1;grid-row:1}
+.service-offering-row:nth-child(even)>div{grid-column:2;grid-row:1}
+.service-offering-row h3{color:var(--ink)}
+.service-offering-row p{color:#52646c}
+@media(max-width:760px){
+  .service-offering-row:nth-child(odd) img,.service-offering-row:nth-child(odd)>div{grid-column:auto;grid-row:auto}
+}
+
 /* Shared dimensions and hover motion for the hero and navbar red CTAs. */
 .hero-actions .button-red,.site-header .nav-cta{
   min-height:47px;
