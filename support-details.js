@@ -3,7 +3,7 @@ const supportDetails = {
   "technical-support": {
     title: "Technical support",
     category: "Services",
-    image: "service-technical-support.png",
+    image: "service-technical-support.jpg",
     summary: "Technical Support helps healthcare professionals, laboratory technicians and biomedical engineers understand equipment functionality and address operational difficulties with medical and diagnostic equipment.",
     areas: [
       ["Equipment setup guidance", "Discuss setup, configuration and initial operational requirements."],
@@ -18,7 +18,7 @@ const supportDetails = {
   "spare-parts": {
     title: "Spare parts assistance",
     category: "Services",
-    image: "service-spare-parts.png",
+    image: "service-spare-parts.jpg",
     summary: "Prabha Impex helps customers identify and source compatible replacement components for medical and diagnostic equipment, including parts needed for servicing or wear-related replacement.",
     areas: [
       ["Spare parts identification", "Share the equipment model and available part information."],
@@ -33,7 +33,7 @@ const supportDetails = {
   "field-service": {
     title: "Field service",
     category: "Services",
-    image: "service-field-service.png",
+    image: "service-field-service.jpg",
     summary: "Field Service provides a way to request on-site technical assistance for medical and diagnostic equipment at customer facilities. Scope and scheduling depend on the equipment and site.",
     areas: [
       ["Equipment installation", "Discuss on-site assistance with installation."],
@@ -48,7 +48,7 @@ const supportDetails = {
   "equipment-upgrades": {
     title: "Equipment upgrades",
     category: "Services",
-    image: "service-equipment-upgrades.png",
+    image: "service-equipment-upgrades.jpg",
     summary: "Explore supported hardware and software upgrade possibilities for existing medical and diagnostic equipment. Options depend on the model, specifications and operational requirements.",
     areas: [
       ["Hardware upgrade assessment", "Review supported hardware options."],
@@ -63,7 +63,7 @@ const supportDetails = {
   "warranty-extension": {
     title: "Warranty extension",
     category: "Services",
-    image: "service-warranty-extension.png",
+    image: "service-warranty-extension.jpg",
     summary: "Explore additional warranty coverage for eligible medical and diagnostic equipment and understand the available service arrangements.",
     areas: [
       ["Warranty eligibility", "Check whether the equipment qualifies for extended coverage."],
@@ -77,7 +77,7 @@ const supportDetails = {
   "service-contracts": {
     title: "Service contracts",
     category: "Services",
-    image: "service-contracts.png",
+    image: "service-contracts.jpg",
     summary: "Hospitals and laboratories can discuss planned maintenance arrangements and technical service coverage for medical and diagnostic equipment.",
     areas: [
       ["Maintenance planning", "Discuss suitable preventive maintenance schedules."],
@@ -92,7 +92,7 @@ const supportDetails = {
   "on-demand-service": {
     title: "On-demand service",
     category: "Services",
-    image: "service-on-demand.png",
+    image: "service-on-demand.jpg",
     summary: "Request technical assistance for a specific equipment issue. Share the equipment details, location and symptoms so the team can assess available support options.",
     areas: [
       ["Service request registration", "Communicate the equipment-related issue."],
@@ -131,7 +131,7 @@ const supportDetails = {
   "local-training": {
     title: "Local training center",
     category: "Training",
-    image: "local-training.png",
+    image: "local-training.jpg",
     summary: "Ask about in-person training arrangements and hands-on equipment familiarisation. Topics, location and timing can be confirmed based on availability.",
     areas: [
       ["Session formats", "Discuss suitable in-person arrangements."],
@@ -143,7 +143,7 @@ const supportDetails = {
   "training-approach": {
     title: "Training delivery approach",
     category: "Training",
-    image: "local-training.png",
+    image: "local-training.jpg",
     summary: "Training topics, materials and formats can be discussed and planned according to the equipment supplied and the requirements of the participating team.",
     areas: [
       ["Training requirement identification", "Understand the customer’s equipment, applications, user roles and training requirements."],

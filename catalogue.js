@@ -2,62 +2,62 @@ const productCatalogue = [
   {
     "name": "Mindray BS-430",
     "category": "Clinical chemistry",
-    "image": "assets/products/web-0.png"
+    "image": "assets/products/web-0.jpg"
   },
   {
     "name": "Mindray BS-240",
     "category": "Clinical chemistry",
-    "image": "assets/products/web-1.png"
+    "image": "assets/products/web-1.jpg"
   },
   {
     "name": "Mispa Fab 120",
     "category": "Clinical chemistry",
-    "image": "assets/products/web-2.png"
+    "image": "assets/products/web-2.jpg"
   },
   {
     "name": "Medsource Csense 120",
     "category": "Clinical chemistry",
-    "image": "assets/products/web-3.png"
+    "image": "assets/products/web-3.jpg"
   },
   {
     "name": "RMS Analytica 705i",
     "category": "Clinical chemistry",
-    "image": "assets/products/web-4.png"
+    "image": "assets/products/web-4.jpg"
   },
   {
     "name": "Mispa HX35",
     "category": "Hematology",
-    "image": "assets/products/web-5.png"
+    "image": "assets/products/web-5.jpg"
   },
   {
     "name": "Mindray BC-20s",
     "category": "Hematology",
-    "image": "assets/products/web-6.png"
+    "image": "assets/products/web-6.jpg"
   },
   {
     "name": "Mispa HX50",
     "category": "Hematology",
-    "image": "assets/products/web-7.png"
+    "image": "assets/products/web-7.jpg"
   },
   {
     "name": "Mindray BC-5130",
     "category": "Hematology",
-    "image": "assets/products/web-8.png"
+    "image": "assets/products/web-8.jpg"
   },
   {
     "name": "Mindray BC-6000 Series",
     "category": "Hematology",
-    "image": "assets/products/web-9.png"
+    "image": "assets/products/web-9.jpg"
   },
   {
     "name": "Mispa HX80",
     "category": "Hematology",
-    "image": "assets/products/web-10.png"
+    "image": "assets/products/web-10.jpg"
   },
   {
     "name": "Mindray BC-700 Series",
     "category": "Hematology",
-    "image": "assets/products/web-11.png"
+    "image": "assets/products/web-11.jpg"
   },
   {
     "name": "Ceveron Alpha Coagulation",
@@ -67,7 +67,7 @@ const productCatalogue = [
   {
     "name": "Strumed Clot Xplor",
     "category": "Coagulation & urinalysis",
-    "image": "assets/products/web-13.png"
+    "image": "assets/products/web-13.jpg"
   },
   {
     "name": "Strumed ESR Analyzer",
@@ -77,7 +77,7 @@ const productCatalogue = [
   {
     "name": "Strumed Urine Analyzer",
     "category": "Coagulation & urinalysis",
-    "image": "assets/products/web-15.png"
+    "image": "assets/products/web-15.jpg"
   },
   {
     "name": "Maglumi 800 CLIA",
@@ -87,7 +87,7 @@ const productCatalogue = [
   {
     "name": "Maglumi X3 CLIA",
     "category": "Immunoassay",
-    "image": "assets/products/web-17.png"
+    "image": "assets/products/web-17.jpg"
   },
   {
     "name": "Mispa i200 CLIA",
@@ -97,17 +97,17 @@ const productCatalogue = [
   {
     "name": "Mispa i60 CLIA",
     "category": "Immunoassay",
-    "image": "assets/products/web-19.png"
+    "image": "assets/products/web-19.jpg"
   },
   {
     "name": "Autobio S900 CLIA",
     "category": "Immunoassay",
-    "image": "assets/products/web-20.png"
+    "image": "assets/products/web-20.jpg"
   },
   {
     "name": "Ichroma FIA Analyzer",
     "category": "Immunoassay",
-    "image": "assets/products/web-21.png"
+    "image": "assets/products/web-21.jpg"
   },
   {
     "name": "Ionix Electrolyte Analyzer",
@@ -117,77 +117,77 @@ const productCatalogue = [
   {
     "name": "Sensa Core ST200 Aqua",
     "category": "Electrolytes & blood gas",
-    "image": "assets/products/web-23.png"
+    "image": "assets/products/web-23.jpg"
   },
   {
     "name": "LIFE TEG",
     "category": "Specialized diagnostics",
-    "image": "assets/products/p4-1.png"
+    "image": "assets/products/p4-1.jpg"
   },
   {
     "name": "Clotz ACT Machine",
     "category": "Specialized diagnostics",
-    "image": "assets/products/web-25-device.png"
+    "image": "assets/products/web-25-device.jpg"
   },
   {
     "name": "Mispa i2 Nephelometer",
     "category": "Specialized diagnostics",
-    "image": "assets/products/web-26.png"
+    "image": "assets/products/web-26.jpg"
   },
   {
     "name": "BC60 Blood Culture",
     "category": "Specialized diagnostics",
-    "image": "assets/products/web-27.png"
+    "image": "assets/products/web-27.jpg"
   },
   {
     "name": "Ekon WSI Unit",
     "category": "Specialized diagnostics",
-    "image": "assets/products/web-28.png"
+    "image": "assets/products/web-28.jpg"
   },
   {
     "name": "Lifotronic GH-900 Plus",
     "category": "Specialized diagnostics",
-    "image": "assets/products/web-29.png"
+    "image": "assets/products/web-29.jpg"
   },
   {
     "name": "Horron HPLC Analyzer",
     "category": "Specialized diagnostics",
-    "image": "assets/products/web-30.png"
+    "image": "assets/products/web-30.jpg"
   },
   {
     "name": "Dirui FUS2000",
     "category": "Coagulation & urinalysis",
-    "image": "assets/products/web-31.png"
+    "image": "assets/products/web-31.jpg"
   },
   {
     "name": "Sensa Core ST200 Hybrid",
     "category": "Electrolytes & blood gas",
-    "image": "assets/products/web-32.png"
+    "image": "assets/products/web-32.jpg"
   },
   {
     "name": "HDC Lyte Plus Hybrid",
     "category": "Electrolytes & blood gas",
-    "image": "assets/products/web-33.png"
+    "image": "assets/products/web-33.jpg"
   },
   {
     "name": "Edan i15 ABG Machine",
     "category": "Electrolytes & blood gas",
-    "image": "assets/products/web-34.png"
+    "image": "assets/products/web-34.jpg"
   },
   {
     "name": "Wondfo ABG Machine",
     "category": "Electrolytes & blood gas",
-    "image": "assets/products/web-35.png"
+    "image": "assets/products/web-35.jpg"
   },
   {
     "name": "Alerio Fixed X-Ray",
     "category": "Radiology",
-    "image": "assets/products/web-36.png"
+    "image": "assets/products/web-36.jpg"
   },
   {
     "name": "Alerio Mobile X-Ray",
     "category": "Radiology",
-    "image": "assets/products/web-37.png"
+    "image": "assets/products/web-37.jpg"
   },
   {
     "name": "Alerio Portable X-Ray",
@@ -202,26 +202,26 @@ const productCatalogue = [
   {
     "name": "Primus BMD Machine",
     "category": "Radiology",
-    "image": "assets/products/web-40.png"
+    "image": "assets/products/web-40.jpg"
   },
   {
     "name": "CareRay DR Panels",
     "category": "Radiology",
-    "image": "assets/products/web-41.png"
+    "image": "assets/products/web-41.jpg"
   },
   {
     "name": "Refurbished CT Scanner",
     "category": "Radiology",
-    "image": "assets/products/web-42.png"
+    "image": "assets/products/web-42.jpg"
   },
   {
     "name": "Refurbished MRI Scanner",
     "category": "Radiology",
-    "image": "assets/products/web-43.png"
+    "image": "assets/products/web-43.jpg"
   },
   {
     "name": "Refurbished Cathlab",
     "category": "Radiology",
-    "image": "assets/products/web-44.png"
+    "image": "assets/products/web-44.jpg"
   }
 ];

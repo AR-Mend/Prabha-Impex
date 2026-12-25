@@ -917,3 +917,12 @@ a[href*="wa.me/"]:is(:hover, :focus-visible) {
   .site-header .nav-cta { min-height: 40px; padding: 0 5px 0 12px; gap: 7px; }
   .site-header .nav-cta .nav-cta-arrow { flex-basis: 26px; width: 26px; height: 26px; }
 }
+
+/* Keep long footer contact details inside the mobile viewport. */
+.footer-contact { min-width: 0; }
+.footer-person, .footer-person a { min-width: 0; max-width: 100%; }
+.footer .footer-contact .email-fill-label { display: block; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .footer-contact { grid-column: 1 / -1; } }
+
+/* Tablet footer spacing keeps the brand separate from navigation columns. */
+@media (min-width: 761px) and (max-width: 1100px) { .footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer-brand { grid-column: 1 / -1; } }

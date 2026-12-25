@@ -228,21 +228,21 @@ const services = [
     description: "Radiology and diagnostic equipment solutions for healthcare facilities.",
     features: ["Radiology equipment", "Diagnostic imaging", "Equipment planning"],
     label: "RADIOLOGY",
-    figure: '<img src="assets/service-photos/solution-radiology.png" alt="">'
+    figure: '<img src="assets/service-photos/solution-radiology.jpg" alt="">'
   },
   {
     title: "Diagnostic integration",
     description: "Multi-brand diagnostic solutions and laboratory equipment integration.",
     features: ["Multi-brand solutions", "Laboratory integration", "Equipment coordination"],
     label: "DIAGNOSTIC INTEGRATION",
-    figure: '<img src="assets/service-photos/solution-diagnostic-integration.png" alt="">'
+    figure: '<img src="assets/service-photos/solution-diagnostic-integration.jpg" alt="">'
   },
   {
     title: "Biomedical engineering",
     description: "Equipment maintenance, technical assistance, application support and reliability services.",
     features: ["Equipment maintenance", "Technical assistance", "Application support"],
     label: "BIOMEDICAL SUPPORT",
-    figure: '<img src="assets/service-photos/solution-biomedical-engineering.png" alt="">'
+    figure: '<img src="assets/service-photos/solution-biomedical-engineering.jpg" alt="">'
   }
 ];
 
@@ -380,6 +380,7 @@ categories.forEach((category) => {
 });
 
 let productTrigger = null;
+let productFocusTarget = null;
 let productDialogAnimation = null;
 let productClosing = false;
 
@@ -393,6 +394,9 @@ function animateProductDialog(from, to) {
 
 function showProduct(product, trigger) {
   productTrigger = trigger;
+  productFocusTarget = trigger.hasAttribute("aria-hidden")
+    ? [...catalogueGrid.querySelectorAll('.catalogue-card:not([aria-hidden="true"])')].find((card) => card.dataset.product === product.name)
+    : trigger;
   productClosing = false;
   catalogueGrid.classList.add("dialog-open");
   const from = trigger.getBoundingClientRect();
@@ -442,7 +446,7 @@ function renderCatalogue() {
     (!categorySelect.value || product.category === categorySelect.value) &&
     (!query || (product.name + " " + product.category).toLowerCase().includes(query))
   );
-  function createProductCard(product, duplicate = false) {
+  function createProductCard(product, duplicate = false, eager = false) {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "catalogue-card";
@@ -455,7 +459,9 @@ function renderCatalogue() {
     const image = document.createElement("img");
     image.src = product.image;
     image.alt = "";
-    image.loading = "lazy";
+    image.loading = eager ? "eager" : "lazy";
+    image.decoding = "async";
+    if (eager) image.fetchPriority = "high";
     const category = document.createElement("span");
     category.textContent = product.category;
     const name = document.createElement("strong");
@@ -482,7 +488,7 @@ function renderCatalogue() {
       track.style.setProperty("--marquee-direction", index % 2 ? "reverse" : "normal");
       const original = document.createElement("div");
       original.className = "catalogue-track-group";
-      original.append(...products.map((product) => createProductCard(product)));
+      original.append(...products.map((product, index) => createProductCard(product, false, index < 20)));
       const repeat = document.createElement("div");
       repeat.className = "catalogue-track-group";
       repeat.setAttribute("aria-hidden", "true");
@@ -491,12 +497,12 @@ function renderCatalogue() {
       column.append(track);
       return column;
     }));
-    catalogueStatus.textContent = matches.length + " models · Hover or focus a card to pause scrolling";
+    catalogueStatus.textContent = matches.length + " models · Use Pause scrolling to stop the list";
     moreProducts.hidden = false;
     moreProducts.textContent = "Show more products";
   } else {
     const limit = (catalogueExpanded || catalogueKeyboardBrowse) && !query && !categorySelect.value ? matches.length : visibleProducts;
-    catalogueGrid.replaceChildren(...matches.slice(0, limit).map((product) => createProductCard(product)));
+    catalogueGrid.replaceChildren(...matches.slice(0, limit).map((product, index) => createProductCard(product, false, index < 8)));
     catalogueStatus.textContent = matches.length
       ? "Showing " + Math.min(limit, matches.length) + " of " + matches.length + " models"
       : "No models match your search.";
@@ -550,14 +556,8 @@ productDialog.addEventListener("close", () => {
   productDialogAnimation?.cancel();
   productDialog.classList.remove("is-closing");
   productClosing = false;
-  if (productTrigger?.hasAttribute("aria-hidden")) {
-    catalogueKeyboardBrowse = true;
-    const name = productTrigger.dataset.product;
-    renderCatalogue();
-    [...catalogueGrid.querySelectorAll(".catalogue-card")].find((card) => card.dataset.product === name)?.focus();
-  } else {
-    productTrigger?.focus({ preventScroll: true });
-  }
+  productFocusTarget?.focus({ preventScroll: true });
+  productFocusTarget = null;
 });
 productDialog.addEventListener("click", (event) => {
   if (event.target === productDialog) {

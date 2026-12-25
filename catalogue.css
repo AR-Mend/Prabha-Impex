@@ -14,7 +14,7 @@
 .catalogue-column{min-width:0;overflow:hidden}
 .catalogue-track{display:flex;flex-direction:column;animation:catalogue-scroll-up var(--marquee-duration) linear infinite;animation-direction:var(--marquee-direction)}
 .catalogue-track-group{display:flex;flex-direction:column;gap:16px;padding-bottom:16px}
-.catalogue-marquee:hover .catalogue-track,.catalogue-marquee:focus-within .catalogue-track,.catalogue-marquee.is-paused .catalogue-track,.catalogue-marquee.dialog-open .catalogue-track{animation-play-state:paused}
+.catalogue-marquee.is-paused .catalogue-track,.catalogue-marquee.dialog-open .catalogue-track{animation-play-state:paused}
 .catalogue-pause{border:1px solid #8da6a8;background:transparent;color:var(--ink);border-radius:20px;padding:0 16px;min-height:44px;margin:0;cursor:pointer}
 .catalogue-pause[hidden]{display:none}
 .catalogue-marquee .catalogue-column:focus-within{overflow:auto;scrollbar-width:thin}
