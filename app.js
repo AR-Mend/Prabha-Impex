@@ -155,6 +155,36 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".reveal, .support-flow").forEach((element) => element.classList.add("in-view"));
 }
 
+const impactNumbers = [...document.querySelectorAll(".impact-stats strong")];
+if (impactNumbers.length) {
+  const countUp = (element) => {
+    const target = Number.parseInt(element.textContent.replace(/\D/g, ""), 10);
+    const suffix = element.textContent.trim().replace(/[\d,\s]/g, "");
+    if (!Number.isFinite(target) || reduceMotion) return;
+    const duration = 1200;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = `${Math.round(target * eased).toLocaleString("en-IN")}${suffix}`;
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const statsObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        countUp(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+    impactNumbers.forEach((number) => statsObserver.observe(number));
+  } else if (!reduceMotion) {
+    impactNumbers.forEach(countUp);
+  }
+}
+
 if (heroArt && !reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const moveArt = (event) => {
     const rect = heroArt.getBoundingClientRect();
@@ -617,4 +647,96 @@ document.querySelectorAll(".button:not(.arrow-fill-button), .nav-cta:not(.arrow-
   button.addEventListener("pointerleave", release);
   button.addEventListener("pointercancel", release);
   button.addEventListener("blur", release);
+});
+
+// Shared sliding highlight for SaaS pricing cards.
+document.querySelectorAll(".saas-pricing-grid").forEach((grid) => {
+  const highlight = grid.querySelector(".saas-price-hover-bg");
+  const cards = grid.querySelectorAll(".saas-price-card");
+  if (!highlight || !cards.length) return;
+  let hideTimer;
+  const moveHighlight = (card) => {
+    window.clearTimeout(hideTimer);
+    const gridRect = grid.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const inset = 8;
+    highlight.style.left = `${cardRect.left - gridRect.left - inset}px`;
+    highlight.style.top = `${cardRect.top - gridRect.top - inset}px`;
+    highlight.style.width = `${cardRect.width + inset * 2}px`;
+    highlight.style.height = `${cardRect.height + inset * 2}px`;
+    highlight.classList.add("is-visible");
+  };
+  cards.forEach((card) => {
+    card.addEventListener("pointerenter", () => moveHighlight(card));
+    card.addEventListener("focusin", () => moveHighlight(card));
+  });
+  const hideHighlight = () => {
+    hideTimer = window.setTimeout(() => highlight.classList.remove("is-visible"), 200);
+  };
+  grid.addEventListener("pointerleave", hideHighlight);
+  grid.addEventListener("focusout", (event) => {
+    if (!grid.contains(event.relatedTarget)) hideHighlight();
+  });
+});
+
+// Accessible tabs for the five SaaS module detail panels.
+document.querySelectorAll(".saas-module-nav[role='tablist']").forEach((tablist) => {
+  const tabs = [...tablist.querySelectorAll("[role='tab']")];
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls"))).filter(Boolean);
+  const tabPill = tablist.querySelector(".saas-module-tab-pill");
+  let activeTab = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
+  const positionTabPill = (tab) => {
+    if (!tabPill || !tab) return;
+    const navRect = tablist.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+    const inset = 8;
+    tabPill.style.left = `${tabRect.left - navRect.left + inset}px`;
+    tabPill.style.top = `${navRect.height - 3}px`;
+    tabPill.style.width = `${tabRect.width - inset * 2}px`;
+    tabPill.style.height = "4px";
+    tabPill.classList.add("is-visible");
+  };
+  const selectTab = (nextTab, moveFocus = false) => {
+    if (!nextTab || nextTab === activeTab) {
+      if (moveFocus) nextTab?.focus();
+      return;
+    }
+    const nextPanel = document.getElementById(nextTab.getAttribute("aria-controls"));
+    panels.forEach((panel) => {
+      if (panel !== nextPanel) {
+        panel.hidden = true;
+        panel.classList.remove("is-active");
+      }
+    });
+    tabs.forEach((tab) => {
+      const selected = tab === nextTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      tab.classList.toggle("is-selected", selected);
+    });
+    nextPanel.hidden = false;
+    nextPanel.classList.add("is-active");
+    activeTab = nextTab;
+    positionTabPill(nextTab);
+    if (moveFocus) nextTab.focus();
+  };
+  tabs.forEach((tab, index) => {
+    tab.classList.toggle("is-selected", tab === activeTab);
+    tab.addEventListener("click", () => {
+      selectTab(tab);
+    });
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex !== undefined) {
+        event.preventDefault();
+        selectTab(tabs[nextIndex], true);
+      }
+    });
+  });
+  positionTabPill(activeTab);
+  window.addEventListener("resize", () => positionTabPill(activeTab));
 });

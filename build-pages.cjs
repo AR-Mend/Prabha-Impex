@@ -23,7 +23,7 @@ const pages = [
   ["index.html", "Connecting Healthcare", []],
   ["solutions.html", "Solutions", ["solutions"]],
   ["digital-solutions.html", "Digital Solutions", ["digital-solutions"]],
-  ["projects.html", "Projects", ["hospital-projects"]],
+  ["projects.html", "Turnkey Projects", ["hospital-projects"]],
   ["services.html", "Services", ["support"]],
   ["training.html", "Training", ["training-center"]],
   ["products.html", "Products", ["brands", "catalogue"]],
