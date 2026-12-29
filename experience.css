@@ -1204,3 +1204,11 @@ a[href*="wa.me/"]:is(:hover, :focus-visible) {
 
 /* Shared slightly darker gray surface for navbar and footer. */
 .footer, .site-header, .site-header.scrolled { background: #D9E0E7 !important; }
+
+/* Keep the header white while the footer stays gray. */
+.site-header, .site-header.scrolled { background: #FFFFFF !important; }
+
+
+/* Restore the requested pale footer color; keep the header white. */
+.footer { background: #F4F6FA !important; }
+
