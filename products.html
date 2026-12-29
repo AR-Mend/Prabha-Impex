@@ -76,10 +76,10 @@
 .lf-question{margin:0 0 22px;color:#1b3362;font-size:clamp(25px,6vw,34px);font-weight:700;line-height:1.12;letter-spacing:-.025em}
 .lf-answers{display:grid;gap:10px}.lf-answer{width:100%;min-height:52px;padding:13px 16px;border:1px solid #cbd6d6;border-radius:13px;background:#fff;color:#1b3362;text-align:left;font-family:inherit;font-size:16px;font-weight:600;line-height:1.25;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s}.lf-answer:hover,.lf-answer:focus-visible{border-color:#0f9e70;transform:translateY(-1px)}.lf-answer[aria-pressed="true"]{border-color:#1b3362;background:#1b3362;color:#fff}
 .lf-back{display:inline-block;margin-top:17px;padding:4px 0;border:0;background:none;color:#0f9e70;text-decoration:underline;text-underline-offset:3px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.lf-email{width:100%;min-height:52px;padding:0 12px;border:1px solid #cbd6d6;border-radius:12px;background:white;color:#1b3362;font-family:inherit;font-size:16px;font-weight:500}.lf-email:focus{outline:2px solid #0f9e70;outline-offset:2px}.lf-field-label{display:block;margin-bottom:8px;color:#52646c;font-size:13px;font-weight:600}.lf-error{min-height:20px;margin:9px 0 0;color:#b4232b;font-size:13px}.lf-submit{display:block;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:999px;background:#0f9e70;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}.lf-submit:hover{background:#0b7e59}
+.lf-email{width:100%;min-height:52px;padding:0 12px;border:1px solid #cbd6d6;border-radius:12px;background:white;color:#1b3362;font-family:inherit;font-size:16px;font-weight:500}.lf-email:focus{outline:2px solid #0f9e70;outline-offset:2px}.lf-field-label{display:block;margin-bottom:8px;color:#52646c;font-size:13px;font-weight:600}.lf-error{min-height:20px;margin:9px 0 0;color:#b4232b;font-size:13px}.lf-submit{position:relative;isolation:isolate;overflow:hidden;display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;margin-top:12px;padding:0 48px 0 20px;border:3px solid #0f9e70;border-radius:999px;background:#0f9e70;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:color .22s,border-color .22s}.lf-submit::before{content:"";position:absolute;z-index:0;inset:0;border-radius:inherit;background:#fff;clip-path:circle(0% at calc(100% - 23px) 50%);transition:clip-path .42s cubic-bezier(.22,1,.36,1)}.lf-submit:hover::before,.lf-submit:focus-visible::before{clip-path:circle(150% at calc(100% - 23px) 50%)}.lf-submit:hover,.lf-submit:focus-visible{color:#0f9e70;border-color:#0f9e70}.lf-submit>span:first-child{position:relative;z-index:1}.lf-submit-arrow{position:absolute;z-index:1;top:50%;right:6px;display:grid;width:36px;height:36px;place-items:center;transform:translateY(-50%);border-radius:50%;background:#fff;color:#0f9e70}.lf-submit-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lf-done{display:none;text-align:center;padding:18px 0 8px}.lf-done.is-visible{display:block}.lf-check{display:grid;width:62px;height:62px;margin:0 auto 18px;place-items:center;border-radius:50%;background:#e3f5ed;color:#0f9e70;font-size:34px;font-weight:700}.lf-done h2{margin:0 0 10px;color:#1b3362;font-size:28px}.lf-done p{margin:0;color:#52646c;line-height:1.55}
 @media(max-width:420px){.lf-overlay{padding:12px}.lf-card{padding:25px 20px;border-radius:20px}.lf-stage{min-height:230px}}
-@media(prefers-reduced-motion:reduce){.lf-stage,.lf-answer{transition:none}.lf-stage.is-entering{animation:none}}
+@media(prefers-reduced-motion:reduce){.lf-stage,.lf-answer,.lf-submit::before{transition:none}.lf-stage.is-entering{animation:none}}
 </style>
 <div class="lf-overlay" id="lf-overlay" aria-hidden="true">
   <section class="lf-card" role="dialog" aria-modal="true" aria-labelledby="lf-question" aria-describedby="lf-error">
@@ -94,7 +94,7 @@
           <label class="lf-field-label" for="lf-email">Your email address</label>
           <input class="lf-email" id="lf-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="lf-error">
           <p class="lf-error" id="lf-error" role="alert"></p>
-          <button class="lf-submit" id="lf-submit" type="button">Finish</button>
+          <button class="lf-submit" id="lf-submit" type="button"><span>Finish</span><span class="lf-submit-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3.5 10h12M10 4.5l5.5 5.5-5.5 5.5"/></svg></span></button>
         </div>
       </div>
       <div class="lf-done" id="lf-done" aria-live="polite"><span class="lf-check" aria-hidden="true">✓</span><h2>Done!</h2><p>Your details are ready. Add a receiver email to enable delivery.</p></div>
@@ -107,6 +107,8 @@
 
 </body>
 </html>
+
+
 
 
 
