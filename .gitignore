@@ -22,3 +22,10 @@ coverage/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Temporary review renders and scratch files
+/tmp/
+/temp/
+*.tmp
+*.temp
+

@@ -1,0 +1,46 @@
+<style>
+.lf-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,24,38,.68);backdrop-filter:blur(5px)}
+.lf-overlay[aria-hidden="false"]{display:flex}
+.lf-card{position:relative;width:min(100%,480px);padding:clamp(24px,6vw,38px);border:1px solid #e6e9e9;border-radius:24px;background:#fff;box-shadow:0 24px 80px #071a2b35;color:#1b3362;font-family:inherit;overflow:hidden}
+.lf-close{position:absolute;top:17px;right:17px;width:38px;height:38px;border:0;border-radius:50%;background:#f3f5f4;color:#1b3362;font-size:23px;line-height:1;cursor:pointer}
+.lf-progress{display:flex;align-items:center;gap:8px;margin:0 48px 26px 0;color:#687a83;font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.12em;text-transform:uppercase}
+.lf-dots{display:flex;gap:6px}.lf-dot{width:8px;height:8px;border-radius:50%;background:#dce3e3}.lf-dot[aria-current="step"]{background:#1b3362}.lf-dot.is-done{background:#0f9e70}
+.lf-stage{min-height:250px;transition:transform .24s ease,opacity .24s ease}.lf-stage.is-leaving{opacity:0;transform:translateX(-14px)}.lf-stage.is-entering{animation:lf-in .28s ease both}@keyframes lf-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.lf-question{margin:0 0 22px;color:#1b3362;font-size:clamp(25px,6vw,34px);font-weight:700;line-height:1.12;letter-spacing:-.025em}
+.lf-answers{display:grid;gap:10px}.lf-answer{width:100%;min-height:52px;padding:13px 16px;border:1px solid #cbd6d6;border-radius:13px;background:#fff;color:#1b3362;text-align:left;font-family:inherit;font-size:16px;font-weight:600;line-height:1.25;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s}.lf-answer:hover,.lf-answer:focus-visible{border-color:#0f9e70;transform:translateY(-1px)}.lf-answer[aria-pressed="true"]{border-color:#1b3362;background:#1b3362;color:#fff}
+.lf-back{display:inline-block;margin-top:17px;padding:4px 0;border:0;background:none;color:#0f9e70;text-decoration:underline;text-underline-offset:3px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lf-email{width:100%;min-height:52px;padding:0 12px;border:1px solid #cbd6d6;border-radius:12px;background:white;color:#1b3362;font-family:inherit;font-size:16px;font-weight:500}.lf-email:focus{outline:2px solid #0f9e70;outline-offset:2px}.lf-field-label{display:block;margin-bottom:8px;color:#52646c;font-size:13px;font-weight:600}.lf-error{min-height:20px;margin:9px 0 0;color:#b4232b;font-size:13px}.lf-submit{display:block;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:999px;background:#0f9e70;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}.lf-submit:hover{background:#0b7e59}
+.lf-done{display:none;text-align:center;padding:18px 0 8px}.lf-done.is-visible{display:block}.lf-check{display:grid;width:62px;height:62px;margin:0 auto 18px;place-items:center;border-radius:50%;background:#e3f5ed;color:#0f9e70;font-size:34px;font-weight:700}.lf-done h2{margin:0 0 10px;color:#1b3362;font-size:28px}.lf-done p{margin:0;color:#52646c;line-height:1.55}
+@media(max-width:420px){.lf-overlay{padding:12px}.lf-card{padding:25px 20px;border-radius:20px}.lf-stage{min-height:230px}}
+@media(prefers-reduced-motion:reduce){.lf-stage,.lf-answer{transition:none}.lf-stage.is-entering{animation:none}}
+</style>
+<div class="lf-overlay" id="lf-overlay" aria-hidden="true">
+  <section class="lf-card" role="dialog" aria-modal="true" aria-labelledby="lf-question" aria-describedby="lf-error">
+    <button class="lf-close" type="button" aria-label="Close form">×</button>
+    <div class="lf-progress"><span id="lf-step-label">Step 1 of 3</span><span class="lf-dots" aria-hidden="true"><i class="lf-dot" aria-current="step"></i><i class="lf-dot"></i><i class="lf-dot"></i></span></div>
+    <div class="lf-stage" id="lf-stage">
+      <div id="lf-questions">
+        <h2 class="lf-question" id="lf-question" tabindex="-1">What do you need?</h2>
+        <div class="lf-answers" id="lf-answers" role="group" aria-labelledby="lf-question"></div>
+        <button class="lf-back" id="lf-back" type="button" hidden>Back</button>
+        <div id="lf-phone-wrap" hidden>
+          <label class="lf-field-label" for="lf-email">Your email address</label>
+          <input class="lf-email" id="lf-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="lf-error">
+          <p class="lf-error" id="lf-error" role="alert"></p>
+          <button class="lf-submit" id="lf-submit" type="button">Finish</button>
+        </div>
+      </div>
+      <div class="lf-done" id="lf-done" aria-live="polite"><span class="lf-check" aria-hidden="true">✓</span><h2>Done!</h2><p>Your details are ready. Add a receiver email to enable delivery.</p></div>
+    </div>
+  </section>
+</div>
+<script>
+(()=>{const overlay=document.getElementById('lf-overlay'),stage=document.getElementById('lf-stage'),q=document.getElementById('lf-question'),answers=document.getElementById('lf-answers'),stepLabel=document.getElementById('lf-step-label'),dots=[...overlay.querySelectorAll('.lf-dot')],back=document.getElementById('lf-back'),phoneWrap=document.getElementById('lf-phone-wrap'),email=document.getElementById('lf-email'),error=document.getElementById('lf-error'),done=document.getElementById('lf-done');let step=0,values=[],lastFocus=null;const prompts=[['Which system are you interested in?',['HMS — Hospital Management System','PMS — Patient Management System','LMS — Laboratory Management System','RMS — Radiology Management System','PhMS — Pharmacy Management System']],['What type of facility is this for?',['Clinic','Nursing home','General hospital','Multi-specialty hospital']],['What’s your email address?']];function render(){stepLabel.textContent=`Step ${step+1} of 3`;dots.forEach((d,i)=>{d.classList.toggle('is-done',i<step);if(i===step)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});q.textContent=prompts[step][0];answers.replaceChildren();phoneWrap.hidden=step!==2;answers.hidden=step===2;back.hidden=step===0;if(step<2)prompts[step][1].forEach(value=>{const b=document.createElement('button');b.type='button';b.className='lf-answer';b.textContent=value;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{values[step]=value;b.setAttribute('aria-pressed','true');advance()});answers.append(b)});error.textContent='';done.classList.remove('is-visible');document.getElementById('lf-questions').hidden=false;requestAnimationFrame(()=>q.focus())}function advance(){stage.classList.add('is-leaving');setTimeout(()=>{step=Math.min(step+1,2);stage.classList.remove('is-leaving');stage.classList.add('is-entering');setTimeout(()=>stage.classList.remove('is-entering'),300);render()},180)}function open(){lastFocus=document.activeElement;step=0;values=[];overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';render()}function close(){overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';lastFocus?.focus()}document.querySelectorAll('.saas-quote').forEach(a=>{a.href='#lead-form';a.addEventListener('click',e=>{e.preventDefault();open()})});overlay.querySelector('.lf-close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.getAttribute('aria-hidden')==='false')close()});back.addEventListener('click',()=>{step=Math.max(0,step-1);render()});document.getElementById('lf-submit').addEventListener('click',()=>{const address=email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)){error.textContent='Please enter a valid email address.';email.focus();return}const message=`New lead from website\nSystem: ${values[0]}\nFacility: ${values[1]}\nEmail: ${address}\nPage: ${location.href}`;overlay.dataset.leadMessage=message;document.getElementById('lf-questions').hidden=true;stepLabel.textContent='Complete';dots.forEach(d=>{d.removeAttribute('aria-current');d.classList.add('is-done')});done.classList.add('is-visible');done.querySelector('h2').focus?.()});})();
+</script>
+
+
+
+
+
+
+

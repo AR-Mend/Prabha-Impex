@@ -75,8 +75,8 @@
  .arrow-fill-button::before,.arrow-fill-button .arrow-fill-label,.arrow-fill-button .arrow-fill-icon svg,.arrow-fill-icon::after{transition:none}
 }
 .catalogue-more,.catalogue-pause{position:relative;isolation:isolate;overflow:hidden}
-.catalogue-more::before,.catalogue-pause::before{content:"";position:absolute;inset:0;background:#c72127;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .38s cubic-bezier(.22,1,.36,1)}
-.catalogue-more:is(:hover,:focus-visible),.catalogue-pause:is(:hover,:focus-visible){color:#fff;border-color:#c72127}
+.catalogue-more::before,.catalogue-pause::before{content:"";position:absolute;inset:0;background:#0F9E70;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.catalogue-more:is(:hover,:focus-visible),.catalogue-pause:is(:hover,:focus-visible){color:#fff;border-color:#0F9E70}
 .catalogue-more:is(:hover,:focus-visible)::before,.catalogue-pause:is(:hover,:focus-visible)::before{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){
  .catalogue-more::before,.catalogue-pause::before{transition:none}
