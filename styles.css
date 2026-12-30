@@ -86,13 +86,17 @@ body.inner-page { overflow-x: clip; }
 .footer-bottom a[href="terms-of-use.html"]:hover,.footer-bottom a[href="terms-of-use.html"]:focus-visible,.footer-bottom a[href="privacy-policy.html"]:hover,.footer-bottom a[href="privacy-policy.html"]:focus-visible,.footer-bottom .footer-linkedin:hover,.footer-bottom .footer-linkedin:focus-visible{color:var(--navy)}
 .footer-bottom a[href="terms-of-use.html"]:hover::before,.footer-bottom a[href="terms-of-use.html"]:focus-visible::before,.footer-bottom a[href="privacy-policy.html"]:hover::before,.footer-bottom a[href="privacy-policy.html"]:focus-visible::before,.footer-bottom .footer-linkedin:hover::before,.footer-bottom .footer-linkedin:focus-visible::before{transform:scaleX(1)}
 .footer-bottom .footer-linkedin{display:inline-flex;align-items:center;gap:6px}
-.footer-linkedin svg{width:15px;height:15px;fill:currentColor;flex:none}
+.footer-linkedin svg{width:15px;height:15px;fill:currentColor;flex:none;transition:fill .25s ease}
 .contact-linkedin{display:inline-flex;align-items:center;gap:9px;margin-top:22px;color:#fff;transition:color .22s ease,transform .22s ease}
 .contact-linkedin svg{width:19px;height:19px;fill:currentColor;flex:none}
 .contact-linkedin:hover,.contact-linkedin:focus-visible{color:var(--yellow);transform:translateY(-2px)}
-.footer-bottom a[href="terms-of-use.html"],.footer-bottom a[href="privacy-policy.html"],.footer-bottom .footer-linkedin{padding:5px 10px;border-radius:999px;color:#d4ddea;transition:color .22s ease}
-.footer-bottom a[href="terms-of-use.html"]::before,.footer-bottom a[href="privacy-policy.html"]::before,.footer-bottom .footer-linkedin::before{display:block;background:#D9363E}
-.footer-bottom a[href="terms-of-use.html"]:hover,.footer-bottom a[href="terms-of-use.html"]:focus-visible,.footer-bottom a[href="privacy-policy.html"]:hover,.footer-bottom a[href="privacy-policy.html"]:focus-visible,.footer-bottom .footer-linkedin:hover,.footer-bottom .footer-linkedin:focus-visible{color:#fff}
+.footer-bottom a[href="terms-of-use.html"],.footer-bottom a[href="privacy-policy.html"],.footer-bottom .footer-linkedin{padding:0;border-radius:0;background:none;color:#d4ddea;transition:color .25s ease}
+.footer-bottom a[href="terms-of-use.html"]::before,.footer-bottom a[href="privacy-policy.html"]::before,.footer-bottom .footer-linkedin::before{display:none}
+.footer-bottom a[href="terms-of-use.html"]:hover,.footer-bottom a[href="terms-of-use.html"]:focus-visible,.footer-bottom a[href="privacy-policy.html"]:hover,.footer-bottom a[href="privacy-policy.html"]:focus-visible{color:#D9363E}
+.footer-bottom .footer-linkedin:hover,.footer-bottom .footer-linkedin:focus-visible{color:#d4ddea}
+.footer-bottom .footer-linkedin span{transition:color .25s ease}
+.footer-bottom .footer-linkedin:hover span,.footer-bottom .footer-linkedin:focus-visible span{color:#D9363E}
+.footer-bottom .footer-linkedin:hover svg,.footer-bottom .footer-linkedin:focus-visible svg{fill:#D9363E}
 
 @media(max-width:760px){.hero{background-position:center,60% center}}
 
