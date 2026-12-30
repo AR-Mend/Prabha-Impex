@@ -1173,20 +1173,20 @@ a[href*="wa.me/"]:is(:hover, :focus-visible) {
 
 
 /* Footer background follows the Prabha Impex navy palette. */
-.footer { background: #1B3362 !important; }
+.footer { background: #215AB3 !important; }
 
 
 /* Light footer palette from the requested brand surface color. */
-.footer { background: #F4F6FA !important; color: #1B3362; }
-.footer .footer-brand p, .footer .footer-column > a, .footer .footer-column > p, .footer .footer-person a { color: #33465E; }
+.footer { background: #F4F6FA !important; color: #215AB3; }
+.footer .footer-brand p, .footer .footer-column > a, .footer .footer-column > p, .footer .footer-person a { color: #215AB3; }
 .footer .footer-column > span { color: #0F9E70; }
-.footer .footer-column a:hover, .footer .footer-column a:focus-visible, .footer .footer-person a:is(:hover, :focus-visible) { color: #1B3362; }
+.footer .footer-column a:hover, .footer .footer-column a:focus-visible, .footer .footer-person a:is(:hover, :focus-visible) { color: #215AB3; }
 .footer .footer-bottom { border-top-color: #D5DDE8; color: #53657A; }
 .footer .footer-bottom a { color: #0F9E70; }
 /* Match the navbar surface to the footer's requested light gray. */
-.site-header, .site-header.scrolled { background: #F4F6FA !important; color: #1B3362 !important; border-bottom-color: #D5DDE8 !important; }
+.site-header, .site-header.scrolled { background: #F4F6FA !important; color: #215AB3 !important; border-bottom-color: #D5DDE8 !important; }
 /* Ensure footer contact details stay readable on the pale footer surface. */
-.footer .footer-contact a { color: #33465E !important; -webkit-text-fill-color: #33465E !important; }
+.footer .footer-contact a { color: #215AB3 !important; -webkit-text-fill-color: #215AB3 !important; }
 .footer .footer-contact a.email-fill-label { background: none !important; background-image: none !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; }
 .footer .footer-contact a:is(:hover, :focus-visible) { color: #0F9E70 !important; -webkit-text-fill-color: #0F9E70 !important; }
 
@@ -1194,7 +1194,7 @@ a[href*="wa.me/"]:is(:hover, :focus-visible) {
 
 
 /* Restore the green text-fill hover animation on Explore and Solutions footer links. */
-.footer .footer-main > .footer-column:not(.footer-contact) > a { color: transparent; background-image: radial-gradient(circle closest-side, #0F9E70 98%, transparent 100%), linear-gradient(#33465E, #33465E); background-position: center; background-repeat: no-repeat; background-size: 0 0, 100% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: background-size .42s cubic-bezier(.22,1,.36,1); }
+.footer .footer-main > .footer-column:not(.footer-contact) > a { color: transparent; background-image: radial-gradient(circle closest-side, #0F9E70 98%, transparent 100%), linear-gradient(#215AB3, #215AB3); background-position: center; background-repeat: no-repeat; background-size: 0 0, 100% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: background-size .42s cubic-bezier(.22,1,.36,1); }
 .footer .footer-main > .footer-column:not(.footer-contact) > a:is(:hover, :focus-visible) { background-size: 600px 600px, 100% 100%; }
 @media (prefers-reduced-motion: reduce) { .footer .footer-main > .footer-column:not(.footer-contact) > a { transition: none; } }
 
