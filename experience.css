@@ -1212,3 +1212,22 @@ a[href*="wa.me/"]:is(:hover, :focus-visible) {
 /* Restore the requested pale footer color; keep the header white. */
 .footer { background: #F4F6FA !important; }
 
+
+/* Footer legal and LinkedIn links: red at rest, green on hover. */
+.footer .footer-bottom a[href='terms-of-use.html'], .footer .footer-bottom a[href='privacy-policy.html'], .footer .footer-bottom a.footer-linkedin { color: #D9363E !important; transition: color .25s ease; }
+.footer .footer-bottom a[href='terms-of-use.html']:is(:hover,:focus-visible), .footer .footer-bottom a[href='privacy-policy.html']:is(:hover,:focus-visible), .footer .footer-bottom a.footer-linkedin:is(:hover,:focus-visible) { color: #0F9E70 !important; }
+.footer .footer-bottom a.footer-linkedin svg { fill: currentColor; transition: fill .25s ease; }
+
+.footer .footer-bottom a.footer-linkedin:is(:hover,:focus-visible) span { color: #0F9E70 !important; }
+
+/* Red brand treatment for the hero Explore button. */
+.hero-actions .arrow-fill-cta { background: #D9363E !important; border-color: #D9363E !important; }
+.hero-actions .arrow-fill-cta .hero-cta-arrow { color: #D9363E !important; -webkit-text-fill-color: #D9363E !important; }
+.hero-actions .arrow-fill-cta .hero-cta-arrow svg path { stroke: #D9363E !important; }
+.hero-actions .arrow-fill-cta:is(:hover,:focus-visible) .hero-cta-label { color: #D9363E !important; -webkit-text-fill-color: #D9363E !important; }
+
+.hero-actions .arrow-fill-cta:is(:hover,:focus-visible) { background: #D9363E !important; }
+.hero-actions .arrow-fill-cta::before { inset: 2px; }
+
+
+.hero-actions .button-glass:is(:hover,:focus-visible) .hero-contact-label { color: #D9363E !important; -webkit-text-fill-color: #D9363E !important; }
